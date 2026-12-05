@@ -18,11 +18,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Build TypeScript
-        working-directory: ./test
+      - name: Prepare and Build
         run: |
+          cp -n *.css *.js test/ 2>/dev/null || true
+          cd test
           npm install
           npx tsc --noEmitOnError false || true
+          cp -rn dist/* . 2>/dev/null || true
           rm -rf node_modules
       - uses: actions/upload-pages-artifact@v3
         with:
