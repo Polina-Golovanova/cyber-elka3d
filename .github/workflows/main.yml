@@ -25,6 +25,7 @@ jobs:
           npm install
           npx tsc --noEmitOnError false || true
           cp -rn dist/* . 2>/dev/null || true
+          sed -i 's|src="/|src="./|g; s|href="/|href="./|g' index.html
           rm -rf node_modules
       - uses: actions/upload-pages-artifact@v3
         with:
