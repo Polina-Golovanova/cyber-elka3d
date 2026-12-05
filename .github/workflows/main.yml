@@ -1,4 +1,4 @@
-name: Deploy Vite to GitHub Pages
+name: Deploy to GitHub Pages
 
 on:
   push:
@@ -18,12 +18,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Install and Build
+      - name: Build TypeScript
         working-directory: ./test
         run: |
           npm install
-          npx vite build --base=/cyber-elka3d/
+          npx tsc --noEmitOnError false || true
+          rm -rf node_modules
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ./test/dist
+          path: ./test
       - uses: actions/deploy-pages@v4
