@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ёлка-календарь: 31 день</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" defer src="./dist/index.js"></script>
+  </head>
+  <body>
+    <canvas id="cv" width="900" height="640"></canvas>
+    <div id="panel">Зажжено: 0 из 31</div>
+    <div id="hint">Кликни на шарик — реши квест, и он загорится!</div>
+    <div id="quest">
+      <div id="questBox">
+        <h3 id="dayTitle"></h3>
+        <p id="question"></p>
+        <input
+          id="answer"
+          type="text"
+          placeholder="Твой ответ"
+          autocomplete="off"
+        />
+        <div id="msg"></div>
+        <button id="ok">Ответить</button>
+        <button id="close">Позже</button>
+      </div>
+    </div>
+  </body>
+</html>
