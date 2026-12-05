@@ -22,7 +22,7 @@ jobs:
         working-directory: ./test
         run: |
           npm install
-          npm run build -- --base=/cyber-elka3d/
+          npx vite build --base=/cyber-elka3d/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./test/dist
